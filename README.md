@@ -8,6 +8,9 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Go](https://img.shields.io/badge/built%20with-Go-00ADD8)
+[![Download](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download-latest%20release-brightgreen)](https://github.com/007Style/lsperm/releases/latest)
+
+**Who can see your screen, hear your mic, and read your whole disk? Let's ask. 🔍**
 
 </div>
 
@@ -34,6 +37,14 @@
 | Windows | 🟡 Partial | Camera / microphone / location etc. from the ConsentStore registry; other categories are not covered |
 
 > Honest status: each build is cross-compiled for all six targets (macOS / Linux / Windows × amd64 / arm64), but it is **only run live on the platform marked as tested** in the release notes. Platforms marked Partial/n/a say so at runtime instead of failing mysteriously.
+
+## 🎭 When you would reach for it
+
+| Situation | What happens |
+|---|---|
+| 🧹 Spring cleaning your Mac. | `lsperm -r` lists only the scary grants: screen recording, keystrokes, accessibility, full disk, camera, microphone. |
+| 📹 "Which app turned my camera light on?" | `lsperm -s camera` shows who is even allowed to. |
+| 🗓️ You granted something two years ago and forgot. | The CHANGED column shows when each grant last moved, so stale permissions stand out. |
 
 ---
 
@@ -169,6 +180,12 @@ lsperm/
 ├── LICENSE          ← MIT
 └── README.md        ← you are here
 ```
+
+---
+
+## 🎉 Fun fact
+
+On macOS this whole system is called **TCC** — *Transparency, Consent, and Control*. Every time an app asks for the camera and you click Allow, a row is written to a small SQLite database. `lsperm` simply reads that database and gives it a table you can actually read.
 
 ---
 
